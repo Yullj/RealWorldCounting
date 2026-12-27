@@ -2,9 +2,11 @@
 
 **A challenging benchmark for question-conditioned counting in real-world images.**
 
-[简体中文](README.zh-CN.md) · [Overview](#overview) · [Examples](#examples) · [Dataset](#dataset-at-a-glance) · [Evaluation](#evaluation-protocol)
+[简体中文](README.zh-CN.md) · [Overview](#overview) · [Results](#results) · [Examples](#examples) · [Dataset](#dataset-at-a-glance) · [Evaluation](#evaluation-protocol)
 
 > **Pre-release:** This repository draft introduces the complete 1,541-question benchmark. The dataset download, standalone evaluation package, paper link, and licenses will be announced with the public release. The images below are documentation previews, not an evaluation image archive.
+
+For dataset access, evaluation materials, or other questions, please email [2864147900@qq.com](mailto:2864147900@qq.com).
 
 ## Overview
 
@@ -20,6 +22,28 @@ RealWorldCounting is intended for studying:
 - **Conditional counting:** following appearance, region, relation, and exclusion constraints in the question.
 - **Fine-grained perception:** resolving small objects and repeated visual patterns.
 - **Counting reliability:** understanding omissions, duplicates, and confusion about the unit being counted.
+
+![Eight examples of counting units, target selection, and visual conditions in RealWorldCounting](assets/taxonomy.png)
+
+## Results
+
+The table shows [exact-count accuracy](#evaluation-protocol) on RealWorldCounting for 13 frontier vision-language models, ordered from highest to lowest.
+
+| Model | Accuracy (%) |
+|---|---:|
+| **Doubao-Seed-2.0-mini** | **37.9** |
+| Qwen3.5-Plus | 35.4 |
+| Gemini-3-Flash | 34.6 |
+| Qwen3.5-Flash | 22.0 |
+| Gemini-2.5-Pro | 19.2 |
+| Grok-4.5 | 19.0 |
+| Claude-Opus-4.8 | 17.8 |
+| Grok-4.3 | 14.9 |
+| Claude-Opus-4.6 | 13.8 |
+| Kimi-K2.5 | 13.4 |
+| Claude-Opus-4.7 | 13.4 |
+| Kimi-K2.6 | 12.9 |
+| DeepSeek-V4-Flash-Vision | 11.2 |
 
 ## Why this benchmark is challenging
 
@@ -44,13 +68,13 @@ The examples below are actual records from the full benchmark. Answers are the r
       <img src="assets/attribute_and_region.jpg" width="430" alt="Bracelet with beads of different colors, illustrating attribute and region-conditioned counting." />
       <p><strong>Attribute + region selection</strong><br />
       How many dark-toned beads (ranging from grey to black) are situated on the lower arc of the bracelet between the two translucent yellow beads?<br />
-      <strong>Answer: 8</strong> · <code>countQA_00012</code></p>
+      <strong>Answer: 8</strong></p>
     </td>
     <td width="50%" valign="top">
       <img src="assets/small_objects.jpg" width="430" alt="Small insect bodies on a light-colored floor, illustrating small-object counting." />
       <p><strong>Small objects</strong><br />
       How many individual insect bodies are visible on the light-colored floor surface?<br />
-      <strong>Answer: 12</strong> · <code>countQA_00302</code></p>
+      <strong>Answer: 12</strong></p>
     </td>
   </tr>
   <tr>
@@ -59,13 +83,13 @@ The examples below are actual records from the full benchmark. Answers are the r
       <p><strong>Structures in a scene</strong><br />
       图中可以看到多少根倾斜的支撑玻璃顶的白色支撑柱？<br />
       <em>English translation for this README:</em> How many inclined white columns supporting the glass roof are visible in the image?<br />
-      <strong>Answer: 8</strong> · <code>countQA_00786</code></p>
+      <strong>Answer: 8</strong></p>
     </td>
     <td width="50%" valign="top">
       <img src="assets/spatial_selection.jpg" width="430" alt="A group photograph with a commemorative banner, illustrating counting within a specified row and region." />
       <p><strong>Spatial selection</strong><br />
       How many individuals are standing in the front-most row to the left of the large commemorative banner?<br />
-      <strong>Answer: 5</strong> · <code>countQA_00870</code></p>
+      <strong>Answer: 5</strong></p>
     </td>
   </tr>
 </table>
@@ -147,21 +171,21 @@ The answer metric evaluates the final count. It does not award points for explan
 
 ## Data format
 
-The current evaluation format is JSON Lines: one question per line. A representative record is shown below. The image reference has been replaced with an illustrative relative path for public documentation.
+The evaluation file uses JSON Lines with one question per line. The example below uses a placeholder ID and a relative image path.
 
 ```json
 {
-  "question_id": "countQA_00786",
+  "question_id": "example",
   "task": "realworld_counting",
   "tags": "realworld_counting",
   "prompt": [
     [
-      {"image": "images/countQA_00786.png"},
+      {"image": "images/example.png"},
       {"text": "图中可以看到多少根倾斜的支撑玻璃顶的白色支撑柱？请逐步推理，并将最终答案置于 \\boxed{} 中。"}
     ]
   ],
   "annotation": {
-    "index": "countQA_00786",
+    "index": "example",
     "answer": "8",
     "question": "图中可以看到多少根倾斜的支撑玻璃顶的白色支撑柱？",
     "objects": [],
@@ -183,7 +207,7 @@ The current evaluation format is JSON Lines: one question per line. A representa
 | `annotation.is_focused` | Compatibility field, uniformly `false` in this snapshot; it is not a difficulty label. |
 | `tags`, `source` | Dataset routing metadata. |
 
-The legacy `countQA_` prefix in question IDs comes from the evaluation adapter. **RealWorldCounting and CountQA are separate datasets**, even though the current evaluation code shares a counting scorer between them.
+**RealWorldCounting and CountQA are separate datasets** that share a counting scorer.
 
 ### Reading a release file
 
@@ -273,7 +297,8 @@ Alongside overall accuracy, language and reference-count bins can help identify 
 | Representative examples | Included as resized previews |
 | Full image and annotation download | To be announced |
 | Standalone public evaluation package | To be announced |
-| Reproducible baseline results | To accompany the versioned release |
+| Frontier model results | [Accuracy for 13 models](#results) |
+| Baseline reproduction details | To accompany the versioned release |
 | Paper and citation | To be announced |
 | Dataset, image, and code licensing | To be finalized for release |
 
